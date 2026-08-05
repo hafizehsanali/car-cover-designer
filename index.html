@@ -1,34 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create printable artwork for a custom car cover.">
     <title>Car Cover Designer</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "fabric": "https://cdn.jsdelivr.net/npm/fabric@6.7.1/dist/index.min.mjs"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Fabric.js 6.7.1</p>
+          <h1>Car Cover Designer</h1>
+        </div>
+        <div class="header-actions">
+          <span id="app-status" class="status status--loading" role="status" aria-live="polite">Starting…</span>
+          <button id="export-button" class="button button--primary" type="button">Export PNG</button>
+        </div>
+      </header>
 
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+      <main class="editor-layout">
+        <aside class="tool-panel" aria-label="Design tools">
+          <section class="panel-section">
+            <h2>Image</h2>
+            <label class="button button--wide" for="image-upload">Upload image</label>
+            <input id="image-upload" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp">
+            <p class="hint">PNG, JPG or WebP · maximum 10 MB</p>
+          </section>
 
-<div class="container">
+          <section class="panel-section">
+            <h2>Text</h2>
+            <label for="text-input" class="field-label">Text content</label>
+            <input id="text-input" class="text-field" type="text" maxlength="100" placeholder="Your text">
+            <label for="text-color" class="field-label">Text color</label>
+            <div class="field-row">
+              <input id="text-color" class="color-field" type="color" value="#172033">
+              <button id="add-text-button" class="button button--wide" type="button">Add text</button>
+            </div>
+          </section>
 
-    <h1>Car Cover Designer</h1>
+          <section class="panel-section">
+            <h2>Selected object</h2>
+            <div class="button-grid">
+              <button id="duplicate-button" class="button" type="button" disabled>Duplicate</button>
+              <button id="delete-button" class="button button--danger" type="button" disabled>Delete</button>
+              <button id="center-button" class="button" type="button" disabled>Center</button>
+              <button id="layer-up-button" class="button" type="button" disabled>Move up</button>
+              <button id="layer-down-button" class="button" type="button" disabled>Move down</button>
+              <button id="clear-button" class="button" type="button">Clear design</button>
+            </div>
+          </section>
+        </aside>
 
-    <canvas id="canvas"></canvas>
+        <section class="workspace" aria-label="Design workspace">
+          <div class="workspace-heading">
+            <div>
+              <h2>Printable canvas</h2>
+              <p>Keep artwork inside the dashed printable area.</p>
+            </div>
+            <output id="selection-info" class="selection-info">No object selected</output>
+          </div>
+          <div class="canvas-stage">
+            <canvas id="designer-canvas" width="900" height="500">
+              Your browser does not support the HTML canvas element.
+            </canvas>
+          </div>
+        </section>
 
-</div>
+        <aside class="layers-panel" aria-labelledby="layers-title">
+          <div class="layers-heading">
+            <h2 id="layers-title">Layers</h2>
+            <span id="layer-count" class="count-badge">0</span>
+          </div>
+          <div id="layers-list" class="layers-list">
+            <p class="empty-state">Your layers will appear here.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
 
-<script src="https://cdn.jsdelivr.net/npm/fabric@6.7.1/dist/index.min.js"></script>
-
-<script src="js/canvas.js"></script>
-<script src="js/template.js"></script>
-<script src="js/upload.js"></script>
-<script src="js/text.js"></script>
-<script src="js/objects.js"></script>
-<script src="js/layers.js"></script>
-<script src="js/export.js"></script>
-<script src="js/utils.js"></script>
-
-<script src="js/app.js"></script>
-
-</body>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
 </html>
